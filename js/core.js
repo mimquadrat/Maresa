@@ -104,7 +104,8 @@
   };
 
   // =====================================================================
-  //  LERNSTOFF – nach „Richtig rechnen 1“ (S. 1–7), „Frohes Lernen 1“ (S. 1–38: neu T t und N n)
+  //  LERNSTOFF – nach „Richtig rechnen 1“ (S. 1–7), „Frohes Lernen 1“ (S. 1–52: zuletzt E e, D d, Ei ei, Au au,
+  //  der/die/das, ein/eine, Nomen groß, mein/dein/sein)
   //  und den Leseblättern/Silbenteppichen 1–5 (M, A, I, O, S, U, R)
   // =====================================================================
   M.WORDS = [ // Wort, Bild, Silben
@@ -124,27 +125,45 @@
     ['Tor','🥅','Tor'], ['Turm','🗼','Turm'], ['Tasse','☕','Tas-se'], ['Teddy','🧸','Ted-dy'],
     ['Taxi','🚕','Ta-xi'], ['Torte','🎂','Tor-te'], ['Tür','🚪','Tür'], ['Trommel','🥁','Trom-mel'],
     ['Nudel','🍜','Nu-del'], ['Nuss','🥜','Nuss'], ['Nashorn','🦏','Nas-horn'], ['Nadel','🪡','Na-del'],
-    ['Gespenst','👻','Ge-spenst'], ['Spinne','🕷️','Spin-ne'], ['Mama','👩','Ma-ma'], ['Moos','🌿','Moos']
+    ['Gespenst','👻','Ge-spenst'], ['Spinne','🕷️','Spin-ne'], ['Mama','👩','Ma-ma'], ['Moos','🌿','Moos'],
+    // neu: Frohes Lernen S. 39–52 (E e, D d, Ei ei, Au au)
+    ['Esel','🫏','E-sel'], ['Erdbeere','🍓','Erd-bee-re'], ['Eis','🍦','Eis'], ['Ei','🥚','Ei'],
+    ['Dose','🥫','Do-se'], ['Delfin','🐬','Del-fin'], ['Drache','🐉','Dra-che'], ['Dach','🛖','Dach'],
+    ['Daumen','👍','Dau-men'], ['Dusche','🚿','Du-sche'], ['See','🌊','See'], ['Bett','🛏️','Bett'],
+    ['Seil','🪢','Seil'], ['Baum','🌳','Baum'], ['Reifen','🛞','Rei-fen'], ['Wolf','🐺','Wolf']
   ];
-  M.LEARNED = ['M', 'I', 'A', 'O', 'S', 'U', 'R', 'T', 'N'];      // im Heft schon geübt
-  M.NEWEST = ['T', 'N'];                                          // gerade neu – kommen öfter dran
+  // Artikel (S. 44/47) – daraus auch ein/eine (S. 49)
+  M.ART = { Dino: 'der', Rose: 'die', Ente: 'die', Dose: 'die', Hase: 'der', Auto: 'das', Sonne: 'die', Mond: 'der', Haus: 'das',
+    Maus: 'die', Turm: 'der', Tor: 'das', Torte: 'die', Esel: 'der', Eis: 'das', Nuss: 'die', Tiger: 'der', Kamel: 'das', Tomate: 'die',
+    Apfel: 'der', Sofa: 'das', Nase: 'die', Ufo: 'das', Delfin: 'der', Drache: 'der', Ei: 'das', Bett: 'das', Baum: 'der', Elefant: 'der',
+    Igel: 'der', Nest: 'das', Teddy: 'der', Tasse: 'die', Banane: 'die', Krone: 'die', Wolf: 'der', Seil: 'das', Erdbeere: 'die', Taxi: 'das' };
+  // Namen sind Nomen – groß geschrieben (S. 50)
+  M.NAMES = ['Anna', 'Emma', 'Tom', 'Armin', 'Rosi', 'Susi', 'Sara', 'Memet', 'Tim', 'Ami', 'Mimi', 'Irmi', 'Toni', 'Anton', 'Martin'];
+  M.LEARNED = ['M', 'I', 'A', 'O', 'S', 'U', 'R', 'T', 'N', 'E', 'D'];      // im Heft schon geübt
+  M.NEWEST = ['E', 'D'];                                          // gerade neu – kommen öfter dran
   M.pickLetter = (list = M.LEARNED) => { const n = M.NEWEST.filter(l => list.includes(l)); return n.length && Math.random() < .45 ? M.pick(n) : M.pick(list); };
   M.LETTERS = 'ABDEFGHIKLMNOPRSTUWZ'.split('');
   M.READ = [['OMA','👵'], ['MAMA','👩'], ['MAUS','🐭'], ['ARM','💪'], ['ROSE','🌹'], ['SOFA','🛋️'], ['UFO','🛸'], ['AUTO','🚗'], ['HASE','🐰'], ['NASE','👃'], ['SONNE','☀️'], ['MOND','🌙'],
-    ['TOR','🥅'], ['ROT','🔴'], ['TURM','🗼'], ['MAIS','🌽'], ['MOOS','🌿'], ['NUSS','🥜'], ['TOMATE','🍅']];
+    ['TOR','🥅'], ['ROT','🔴'], ['TURM','🗼'], ['MAIS','🌽'], ['MOOS','🌿'], ['NUSS','🥜'], ['TOMATE','🍅'],
+    ['DINO','🦕'], ['ENTE','🦆'], ['DOSE','🥫'], ['EIS','🍦'], ['SEE','🌊'], ['ESEL','🫏'], ['TORTE','🎂'], ['EI','🥚']];
   // Silbenteppich: Silben aus den gelernten Buchstaben (Leseblatt 1–5 + T, N)
-  M.SYLL_CONS = ['M', 'S', 'R', 'T', 'N'];
-  M.SYLL_VOW = ['a', 'i', 'o', 'u'];
+  M.SYLL_CONS = ['M', 'S', 'R', 'T', 'N', 'D'];
+  M.SYLL_VOW = ['a', 'e', 'i', 'o', 'u'];
   M.syllable = () => M.pickLetter(M.SYLL_CONS) + M.pick(M.SYLL_VOW);
   // Wörter, die man oft braucht (Frohes Lernen S. 37)
-  M.SIGHT = ['im', 'am', 'um', 'ist', 'mit'];
+  M.SIGHT = ['im', 'am', 'um', 'ist', 'mit', 'unter', 'es', 'er', 'und', 'sind', 'der', 'die', 'das', 'ein', 'eine', 'nein', 'mein', 'dein', 'sein'];
   // Lese-Sätze aus Leseblatt 1–5 & der Gespenster-Geschichte von Toni
   M.SENTENCES = [
     ['Oma ist im Haus.', '👵', '🏠'], ['Mama ist am Mais.', '👩', '🌽'], ['Toni ist ein Gespenst.', '👻', ''],
     ['Die Rose ist rot.', '🌹', ''], ['Da ist eine Spinne.', '🕷️', ''], ['Mia ist am Tor.', '👧', '🥅'],
-    ['Die Maus ist im Moos.', '🐭', '🌿'], ['Oma ist mit Mama im Turm.', '👵', '🗼']
+    ['Die Maus ist im Moos.', '🐭', '🌿'], ['Oma ist mit Mama im Turm.', '👵', '🗼'],
+    // S. 39–46: Anton turnt, Dino-Geschichten
+    ['Anton ist am Tor.', '🧒', '🥅'], ['Martin turnt am Ast.', '🤸', '🌳'], ['Tom rennt mit.', '🏃', ''],
+    ['Dino ist in der Tonne.', '🦕', '🗑️'], ['Dino ist in der Sonne.', '🦕', '☀️'], ['Dino isst Torte.', '🦕', '🎂'],
+    ['Dino rennt in den See.', '🦕', '🌊'], ['Dino turnt am Ast.', '🦕', '🌳'], ['Oma nimmt Susi mit.', '👵', '👧']
   ];
-  M.wordsWith = L => M.WORDS.filter(w => w[0][0].toUpperCase() === L && !w[0].startsWith('Sch'));
+  // Anfangsbuchstabe = Anfangslaut: „Sch“, „Ei“ und „Au“ klingen anders, die zählen hier nicht
+  M.wordsWith = L => M.WORDS.filter(w => w[0][0].toUpperCase() === L && !/^(Sch|Ei|Eu|Au)/.test(w[0]));
 
   M.numOpts = (ans, lo, hi) => {
     const s = new Set([ans]); let g = 0;
@@ -176,7 +195,7 @@
       return { text: 'Was fehlt?', speak: `${T} ist gleich ${a} plus wie viel?`, vis: `<div class="sum">${T} = ${a} + <span class="q">?</span></div>${M.field(T, a)}`, ans: T - a, opts: M.numOpts(T - a, 0, 10) };
     },
     anlaut(L) {
-      const cand = M.WORDS.filter(x => !x[0].startsWith('Sch'));
+      const cand = M.WORDS.filter(x => !/^(Sch|Ei|Eu|Au)/.test(x[0]));
       const newer = cand.filter(x => M.NEWEST.includes(x[0][0]));
       const [w, e] = pick(Math.random() < .35 ? newer : cand), A = w[0].toUpperCase();
       const others = shuffle(M.LETTERS.filter(x => x !== A)).slice(0, 2);
@@ -216,17 +235,46 @@
       return { text: 'Welches Wort hörst du?', speak: `Tipp auf das Wort: ${a}.`, hintSpeak: a,
         vis: '<div class="big-emoji">📖</div>', ans: a, opts: shuffle([a, ...others]).map(v => ({ v, label: v })) };
     },
+    // der, die oder das? – manchmal auch ein oder eine (S. 44, 47, 49)
+    artikel(L) {
+      const list = M.WORDS.filter(w => M.ART[w[0]]), [w, e] = pick(list), a = M.ART[w];
+      if (L >= 5 && Math.random() < .4) {
+        const ans = a === 'die' ? 'eine' : 'ein';
+        return { text: 'ein oder eine?', speak: `Heißt es ein ${w}, oder eine ${w}?`, hintSpeak: `${ans} ${w}`,
+          vis: `<div class="big-emoji">${e}</div><div class="word" style="font-size:1.8rem">… ${w}</div>`, ans, opts: ['ein', 'eine'].map(v => ({ v, label: v })) };
+      }
+      return { text: 'der, die oder das?', speak: `Heißt es der, die, oder das ${w}?`, hintSpeak: `${a} ${w}`,
+        vis: `<div class="big-emoji">${e}</div><div class="word" style="font-size:1.8rem">… ${w}</div>`, ans: a, opts: ['der', 'die', 'das'].map(v => ({ v, label: v })) };
+    },
+    // Ei, Au oder E? (S. 42, 48, 52)
+    laut(L) {
+      const kind = w => { const x = w.toLowerCase(), r = x.replace(/ei|eu|au|äu|ie/g, '_');
+        const k = [/ei/.test(x) && 'Ei', /au/.test(x) && 'Au', /e/.test(r) && 'E'].filter(Boolean); return k.length === 1 ? k[0] : null; };
+      const list = M.WORDS.filter(w => kind(w[0]));
+      const [w, e] = pick(list), ans = kind(w);
+      return { text: 'Was hörst du: Ei, Au oder E?', speak: `${w}. Hörst du ei, au, oder e, in ${w}?`, hintSpeak: w,
+        vis: `<div class="big-emoji">${e}</div>`, ans, opts: ['Ei', 'Au', 'E'].map(v => ({ v, label: `${v}<small>${v.toLowerCase()}</small>` })) };
+    },
+    // Nomen (auch Namen) schreibt man groß (S. 50)
+    nomen(L) {
+      const useName = Math.random() < .4;
+      const [w, e] = useName ? [pick(M.NAMES), '🙋'] : pick(M.WORDS.filter(x => M.ART[x[0]]));
+      return { text: 'Wie schreibt man es richtig?', speak: useName ? `Das Kind heißt ${w}. Wie schreibt man den Namen richtig?` : `${w}. Wie schreibt man ${w} richtig?`,
+        hintSpeak: 'Nomen schreibt man groß!', vis: `<div class="big-emoji">${e}</div>`, ans: w,
+        opts: shuffle([w, w.toLowerCase()]).map(v => ({ v, label: v })) };
+    },
     // kleiner Satz lesen, passendes Bild wählen
     satz(L) {
       const s = pick(M.SENTENCES), pic = r => r[1] + r[2];
-      const others = shuffle(M.SENTENCES.filter(r => pic(r) !== pic(s) && r[1] !== s[1])).slice(0, 2);
+      const same = shuffle(M.SENTENCES.filter(r => pic(r) !== pic(s) && r[1] === s[1]));   // z. B. andere Dino-Sätze: genau lesen!
+      const others = same.concat(shuffle(M.SENTENCES.filter(r => r[1] !== s[1]))).slice(0, 2);
       return { text: 'Lies den Satz! Welches Bild passt?', speak: 'Lies den Satz. Welches Bild passt?', hintSpeak: s[0],
         vis: `<div class="word" style="font-size:1.7rem;letter-spacing:1px">${s[0]}</div>`, ans: pic(s), opts: shuffle([s, ...others]).map(r => ({ v: pic(r), label: pic(r) })) };
     }
   };
   function pool(L, kind) {
     const math = L <= 2 ? ['dice', 'count'] : L <= 4 ? ['dice', 'count', 'house', 'plus'] : ['count', 'house', 'plus', 'missing'];
-    const read = L <= 2 ? ['anlaut', 'silbe'] : L <= 4 ? ['anlaut', 'silben', 'silbe', 'mn', 'merk'] : ['anlaut', 'silben', 'lesen', 'silbe', 'mn', 'merk', 'satz'];
+    const read = L <= 2 ? ['anlaut', 'silbe', 'laut'] : L <= 4 ? ['anlaut', 'silben', 'silbe', 'mn', 'merk', 'laut', 'artikel', 'nomen'] : ['anlaut', 'silben', 'lesen', 'silbe', 'mn', 'merk', 'satz', 'satz', 'laut', 'artikel', 'nomen'];
     if (kind === 'calc') return L <= 4 ? ['plus', 'house'] : ['plus', 'house', 'missing'];   // echte Rechenaufgaben
     const m = kind || M.mode;
     return m === 'math' ? math : m === 'read' ? read : math.concat(read);
