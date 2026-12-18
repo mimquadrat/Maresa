@@ -498,3 +498,14 @@ button { font-family: inherit; }
 #start.vice > .swap { position: absolute; }
 #start.vice .vc-cover { margin-top: 44px; }
 #start.vice .lernstand { opacity: .8; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+
+/* ---------- Übersicht für Frau Baumgartner ---------- */
+#teacher { gap: 10px; overflow-y: auto; touch-action: pan-y; justify-content: flex-start; }
+.tHint { margin: 0; font-weight: 700; max-width: 420px; text-align: center; }
+.tList { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 8px; }
+.tItem { background: #fff; border-radius: 16px; padding: 10px 12px; box-shadow: 0 4px 12px rgba(91,58,138,.15); text-align: left; }
+.tHead { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.tHead span { font-weight: 800; color: #b8322a; white-space: nowrap; }
+.tTopic { margin-top: 4px; font-size: .95rem; line-height: 1.3; }
+.tGames { margin-top: 4px; font-size: .8rem; opacity: .7; line-height: 1.3; }
+.tGo { margin: 6px 0 18px; padding: 12px 26px; font-size: 1.1rem; }

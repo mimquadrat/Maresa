@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
 
@@ -63,7 +63,7 @@
   <div class="vc-wanted" id="vcWanted" aria-label="Insel-Level"></div>
   <p class="vc-hi">Hallo <span class="pname">Maresa</span>! 👋 Wer willst du heute sein?</p>
   <div class="stats"><div id="treasureCount">💰 0 Schätze</div><div id="riddleCount">⭐ 0 Aufgaben</div></div>
-  <div class="extras"><button class="xbtn" id="dailyBtn">🎁 Tages-Schatz</button><button class="xbtn" id="albumBtn">📒 Album</button><a class="xbtn" href="haustier/" style="text-decoration:none">🐾 Haustier</a></div>
+  <div class="extras"><button class="xbtn" id="dailyBtn">🎁 Tages-Schatz</button><button class="xbtn" id="albumBtn">📒 Album</button><a class="xbtn" href="haustier/" style="text-decoration:none">🐾 Haustier</a><button class="xbtn" id="teacherBtn" hidden>📚 Arbeitsblätter</button></div>
   <div class="modes">
     <button class="mode" data-m="math">🔢 Rechnen</button>
     <button class="mode" data-m="read">🔤 Lesen</button>
@@ -79,6 +79,13 @@
   </div>
   <p class="vc-tip">Tipp auf ein Tier, dann geht's zur Schatzkarte 🗺️</p>
   <p class="lernstand">Lernstand 18.12.2026: Frohes Lernen 1 bis S. 52 (M I A O S U R T N E D, Ei, Au, der/die/das) · Leseblatt &amp; Silbenteppich 1–5 · Richtig rechnen 1 bis S. 7</p>
+</div>
+
+<div id="teacher" class="screen">
+  <div class="bar"><button class="btn" id="teacherBack">◀</button><div class="mid"><span>📚 Eingebaute Arbeitsblätter</span></div><div></div></div>
+  <p class="tHint">Willkommen, Frau Baumgartner! 👩‍🏫 Diese Seiten aus Maresas Heften stecken schon im Spiel:</p>
+  <div class="tList" id="teacherList"></div>
+  <button class="btn tGo" id="teacherGo">Zum Spiel ▶</button>
 </div>
 
 <div id="album" class="screen">
@@ -139,25 +146,25 @@
   </div>
 </div>
 
-<script src="js/core.js?v=13"></script>
-<script src="js/games/labyrinth.js?v=12"></script>
-<script src="js/games/pacman.js?v=12"></script>
-<script src="js/games/bubbles.js?v=12"></script>
-<script src="js/games/memory.js?v=12"></script>
-<script src="js/games/hop.js?v=12"></script>
-<script src="js/games/catch.js?v=12"></script>
-<script src="js/games/train.js?v=12"></script>
-<script src="js/games/bakery.js?v=12"></script>
-<script src="js/games/paint.js?v=12"></script>
-<script src="js/games/bridge.js?v=12"></script>
-<script src="js/games/trace.js?v=12"></script>
-<script src="js/games/mailbox.js?v=12"></script>
-<script src="js/games/echo.js?v=12"></script>
-<script src="js/games/fishing.js?v=12"></script>
-<script src="js/games/flash.js?v=12"></script>
-<script src="js/games/numhouse.js?v=12"></script>
-<script src="js/games/ships.js?v=12"></script>
-<script src="js/games/numpath.js?v=12"></script>
-<script src="js/games/boss.js?v=12"></script>
+<script src="js/core.js?v=14"></script>
+<script src="js/games/labyrinth.js?v=13"></script>
+<script src="js/games/pacman.js?v=13"></script>
+<script src="js/games/bubbles.js?v=13"></script>
+<script src="js/games/memory.js?v=13"></script>
+<script src="js/games/hop.js?v=13"></script>
+<script src="js/games/catch.js?v=13"></script>
+<script src="js/games/train.js?v=13"></script>
+<script src="js/games/bakery.js?v=13"></script>
+<script src="js/games/paint.js?v=13"></script>
+<script src="js/games/bridge.js?v=13"></script>
+<script src="js/games/trace.js?v=13"></script>
+<script src="js/games/mailbox.js?v=13"></script>
+<script src="js/games/echo.js?v=13"></script>
+<script src="js/games/fishing.js?v=13"></script>
+<script src="js/games/flash.js?v=13"></script>
+<script src="js/games/numhouse.js?v=13"></script>
+<script src="js/games/ships.js?v=13"></script>
+<script src="js/games/numpath.js?v=13"></script>
+<script src="js/games/boss.js?v=13"></script>
 </body>
 </html>

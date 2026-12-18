@@ -162,6 +162,30 @@
     ['Dino ist in der Tonne.', '🦕', '🗑️'], ['Dino ist in der Sonne.', '🦕', '☀️'], ['Dino isst Torte.', '🦕', '🎂'],
     ['Dino rennt in den See.', '🦕', '🌊'], ['Dino turnt am Ast.', '🦕', '🌳'], ['Oma nimmt Susi mit.', '👵', '👧']
   ];
+  // Welche Arbeitsblätter im Spiel stecken – für die Übersicht von Frau Baumgartner (bei neuem Lernstoff hier ergänzen!)
+  M.WORKSHEETS = [
+    { book: 'Frohes Lernen 1', pages: 'S. 1–35', topic: 'Buchstaben M, I, A, O, S, U, R · Anlaute hören · Silben klatschen',
+      games: 'Buchstaben-Blasen, Fang-Spiel, Memory, Briefkasten, Buchstaben-Spur, Silben-Zug, Mampf-Jagd' },
+    { book: 'Frohes Lernen 1', pages: 'S. 36–38', topic: 'T t und N n · „Hörst du m oder n?“ · Merkwörter im, am, um, ist, mit · Geschichte „Toni, das Gespenst“',
+      games: 'Rätsel im Labyrinth, Buchstaben-Spur, Wort-Angeln, Buchstaben-Blasen' },
+    { book: 'Frohes Lernen 1', pages: 'S. 39–41', topic: '„Anton turnt“ – kurze Sätze lesen · Wörter mit der Schreibtabelle · „Wer nimmt wen mit?“',
+      games: 'Satz-Rätsel (Satz lesen, passendes Bild wählen)' },
+    { book: 'Frohes Lernen 1', pages: 'S. 42–43', topic: 'E e · Wo hörst du E? · Lesetext „Martin turnt am Ast“ · im, am, unter',
+      games: 'Rätsel „Ei, Au oder E?“, Buchstaben-Blasen, Fang-Spiel, Buchstaben-Spur' },
+    { book: 'Frohes Lernen 1', pages: 'S. 44–47', topic: 'D d · der, die, das · Merkwörter es, er, und, sind · Dino-Geschichten · Silben zusammensetzen (Do-se, Di-no, En-te, Ro-se)',
+      games: 'Artikel-Rätsel, Dino-Satz-Rätsel, Buchstaben-Spur (D), Silben-Brücke, Echo-Höhle' },
+    { book: 'Frohes Lernen 1', pages: 'S. 48–49', topic: 'Ei ei · ein oder eine? · Merkwörter eins, drei, nein, Eis',
+      games: 'Rätsel „Ei, Au oder E?“, ein/eine-Rätsel, Wort-Angeln' },
+    { book: 'Frohes Lernen 1', pages: 'S. 50–51', topic: 'Namen sind Nomen – groß schreiben · mein, dein, sein',
+      games: 'Rätsel „Wie schreibt man es richtig?“, Merkwort-Rätsel' },
+    { book: 'Frohes Lernen 1', pages: 'S. 52', topic: 'Au au · Autowörter',
+      games: 'Rätsel „Ei, Au oder E?“' },
+    { book: 'Leseblatt & Silbenteppich', pages: 'Blatt 1–5', topic: 'Silben mit M, A, I, O, S, U, R (später auch T, N, D und e) lesen und hören',
+      games: 'Silben-Hörrätsel, Silben-Blasen, Echo-Höhle, Silben-Brücke, Memory (Wort ↔ Bild)' },
+    { book: 'Richtig rechnen 1', pages: 'S. 1–7', topic: 'Würfelbilder · Mengen bis 10 zählen · Zahlenhaus · erstes Plus',
+      games: 'Würfel-Blitz, Zahlenhaus, Bäckerei, Hüpf-Weg, Zahlen-Weg, Schiffe beladen, Ausmal-Rätsel' }
+  ];
+
   // Anfangsbuchstabe = Anfangslaut: „Sch“, „Ei“ und „Au“ klingen anders, die zählen hier nicht
   M.wordsWith = L => M.WORDS.filter(w => w[0][0].toUpperCase() === L && !/^(Sch|Ei|Eu|Au)/.test(w[0]));
 
@@ -431,6 +455,7 @@
     document.title = genitive(p.name) + ' Spielewelt';
     document.querySelectorAll('.mode').forEach(b => b.classList.toggle('on', b.dataset.m === M.mode));
     document.querySelectorAll('.animal').forEach(b => b.classList.toggle('on', b.dataset.a === M.animal));
+    const tb = $('teacherBtn'); if (tb) tb.hidden = p.id !== 'baumgartner';
     showStats(); if (M.showDaily) M.showDaily();
   }
   function playerStats(p) {
@@ -448,7 +473,9 @@
       c.innerHTML = av + `<div class="nm">${esc(p.name)}</div><div class="st">${playerStats(p)}</div>` + (p.builtin === false ? '<button class="pdel" aria-label="Spieler löschen">✕</button>' : '');
       c.onclick = e => {
         if (e.target.closest('.pdel') || e.target.closest('.pconfirm')) return;
-        M.audio(); loadPlayer(p); show('start'); M.say('Hallo ' + p.name + '! Wer willst du heute sein?');
+        M.audio(); loadPlayer(p);
+        if (p.id === 'baumgartner') { openTeacher(); M.say('Hallo Frau Baumgartner! Hier sehen Sie, welche Arbeitsblätter schon im Spiel stecken.'); return; }
+        show('start'); M.say('Hallo ' + p.name + '! Wer willst du heute sein?');
       };
       const del = c.querySelector('.pdel');
       if (del) del.onclick = () => {
@@ -488,6 +515,16 @@
     saveCustom(custom().concat([p]));
     loadPlayer(p); show('start'); M.ding(); M.say('Hallo ' + name + '! Schön, dass du da bist! Such dir ein Tier aus!');
   };
+  // Übersicht für Frau Baumgartner: welche Arbeitsblätter eingebaut sind
+  function openTeacher() {
+    $('teacherList').innerHTML = M.WORKSHEETS.map(w => `<div class="tItem"><div class="tHead"><b>${esc(w.book)}</b><span>${esc(w.pages)}</span></div>`
+      + `<div class="tTopic">${esc(w.topic)}</div><div class="tGames">🎮 ${esc(w.games)}</div></div>`).join('');
+    show('teacher'); $('teacher').scrollTop = 0;
+  }
+  M.openTeacher = openTeacher;
+  $('teacherBack').onclick = () => { renderPlayers(); show('players'); };
+  $('teacherGo').onclick = () => { M.blip(); show('start'); M.say('Viel Spaß, Frau Baumgartner! Wer wollen Sie heute sein?'); };
+  $('teacherBtn').onclick = () => { M.blip(); openTeacher(); };
   $('swapPlayer').onclick = () => { leaveGame(); renderPlayers(); show('players'); };
   loadPlayer(BUILTIN[0]);
   renderPlayers();
