@@ -509,3 +509,31 @@ button { font-family: inherit; }
 .tTopic { margin-top: 4px; font-size: .95rem; line-height: 1.3; }
 .tGames { margin-top: 4px; font-size: .8rem; opacity: .7; line-height: 1.3; }
 .tGo { margin: 6px 0 18px; padding: 12px 26px; font-size: 1.1rem; }
+
+/* ---------- Ton-Hinweis ---------- */
+#soundHint { gap: 14px; overflow-y: auto; touch-action: pan-y; text-align: center; }
+#soundHint::before, #soundHint::after { content: ""; margin: auto; }   /* mittig, aber auf kleinen Handys scrollbar */
+#soundHint > * { flex: none; }
+.shIcon { font-size: 4.6rem; line-height: 1; animation: shPulse 1.1s ease-in-out infinite; }
+@keyframes shPulse { 50% { transform: scale(1.16) rotate(-6deg); } }
+.shLead { margin: 0; font-size: 1.1rem; font-weight: 600; max-width: 340px; }
+.shSteps { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 10px; }
+.shSteps li { display: flex; gap: 12px; align-items: flex-start; text-align: left; background: #fff; border-radius: 20px; padding: 12px 14px; font-size: 1rem; line-height: 1.35; box-shadow: 0 4px 12px rgba(91,58,138,.15); }
+.shSteps li[hidden] { display: none; }
+.shSteps b { display: block; font-size: 1.2rem; }
+.shSteps small { display: block; margin-top: 6px; font-size: .9rem; opacity: .85; }
+.shNum { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--accent2); color: #fff; font-weight: 900; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+.shTest { font-size: 1.1rem; padding: 12px 22px; }
+.shAsk { margin: 0; font-weight: 700; max-width: 340px; }
+.shAsk:empty { display: none; }
+.shGo { font-size: 1.35rem; padding: 16px 30px; }
+@media (prefers-reduced-motion: reduce) { .shIcon { animation: none; } }
+@media (max-height: 700px) {
+  #soundHint { gap: 8px; }
+  .shIcon { font-size: 2.6rem; }
+  .shLead, .shSteps li { font-size: .95rem; }
+  .shSteps li { padding: 8px 12px; }
+  .shSteps small { font-size: .85rem; margin-top: 3px; }
+  .shTest { font-size: 1rem; padding: 9px 18px; }
+  .shGo { font-size: 1.2rem; padding: 12px 26px; }
+}

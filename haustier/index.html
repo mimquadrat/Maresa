@@ -318,11 +318,16 @@ function pickVoice() {
   } catch (e) {}
 }
 try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
+// Zahl vor einem Punkt als Wort vorlesen: aus „4.“ macht die Stimme sonst „viertens“
+const EINER = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn'];
+const ZEHNER = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig'];
+const zahlwort = n => n < 20 ? EINER[n] : (n % 10 ? (n % 10 === 1 ? 'ein' : EINER[n % 10]) + 'und' : '') + ZEHNER[Math.floor(n / 10)];
+const ohneOrdnung = t => t.replace(/(\d+)\.(?!\d)/g, (m, n) => +n < 100 ? zahlwort(+n) + '.' : n + ',');
 const say = (text, rate = .92) => {
   if (S && S.mute) return;
   try {
     speechSynthesis.cancel(); if (!text) return;
-    const u = new SpeechSynthesisUtterance(String(text).replace(/[\u{1F000}-\u{1FFFF}☀-➿⬀-⯿️‍]/gu, '')
+    const u = new SpeechSynthesisUtterance(ohneOrdnung(String(text)).replace(/[\u{1F000}-\u{1FFFF}☀-➿⬀-⯿️‍]/gu, '')
       .replace(/Maresas/g, 'Mareesas').replace(/Maresa/g, 'Mareesa'));
     u.lang = 'de-DE'; u.rate = rate; u.pitch = 1.15; if (voice) u.voice = voice;
     speechSynthesis.speak(u);

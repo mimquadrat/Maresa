@@ -13,11 +13,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
 
-<div id="players" class="screen active">
+<div id="soundHint" class="screen active">
+  <div class="shIcon" aria-hidden="true">🔊</div>
+  <h1 class="ptitle">Mach den Ton an!</h1>
+  <p class="shLead">Im Spiel wird viel vorgelesen. Ohne Ton geht's nicht!</p>
+  <ol class="shSteps">
+    <li><span class="shNum">1</span><div><b>Laut machen</b>Drück an der Seite ein paar Mal auf die Taste „lauter“.</div></li>
+    <li id="shSilent"><span class="shNum">2</span><div><b>Stummschalter aus 🔔</b>Schieb beim iPhone den kleinen Schalter links oben an der Seite um. Du darfst kein Orange mehr sehen.<small>Kein Schalter da? Wisch von rechts oben nach unten und schalte „Stumm“ aus.</small></div></li>
+  </ol>
+  <button class="btn shTest" id="shTest">🔔 Ton testen</button>
+  <p class="shAsk" id="shAsk" aria-live="polite"></p>
+  <button class="btn pink shGo" id="shGo">Ton ist an! ▶</button>
+</div>
+
+<div id="players" class="screen">
   <div style="font-size:2.6rem">🌈🎮✨</div>
   <h1 class="ptitle">Wer spielt heute?</h1>
   <div class="plist" id="plist"></div>
@@ -146,7 +159,7 @@
   </div>
 </div>
 
-<script src="js/core.js?v=14"></script>
+<script src="js/core.js?v=15"></script>
 <script src="js/games/labyrinth.js?v=13"></script>
 <script src="js/games/pacman.js?v=13"></script>
 <script src="js/games/bubbles.js?v=13"></script>

@@ -29,11 +29,16 @@
     } catch (e) {}
   }
   try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
+  // Zahl vor einem Punkt als Wort vorlesen: aus „4.“ macht die Stimme sonst „viertens“
+  const EINER = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn'];
+  const ZEHNER = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig'];
+  const zahlwort = n => n < 20 ? EINER[n] : (n % 10 ? (n % 10 === 1 ? 'ein' : EINER[n % 10]) + 'und' : '') + ZEHNER[Math.floor(n / 10)];
+  const ohneOrdnung = t => t.replace(/(\d+)\.(?!\d)/g, (m, n) => +n < 100 ? zahlwort(+n) + '.' : n + ',');
   M.say = (text, rate = 0.9) => {
     try {
       speechSynthesis.cancel();
       if (!text) return;
-      const u = new SpeechSynthesisUtterance(String(text).replace(/Maresas/g, NAME_SPOKEN + 's').replace(/Maresa/g, NAME_SPOKEN));
+      const u = new SpeechSynthesisUtterance(ohneOrdnung(String(text)).replace(/Maresas/g, NAME_SPOKEN + 's').replace(/Maresa/g, NAME_SPOKEN));
       u.lang = 'de-DE'; u.rate = rate; u.pitch = 1.1;
       if (voice) u.voice = voice;
       speechSynthesis.speak(u);
@@ -528,6 +533,19 @@
   $('swapPlayer').onclick = () => { leaveGame(); renderPlayers(); show('players'); };
   loadPlayer(BUILTIN[0]);
   renderPlayers();
+
+  // ---------- Ton-Hinweis ganz am Anfang ----------
+  // Der Stummschalter-Schritt gilt nur für iPhone/iPad (iPads melden sich teils als Mac mit Touch)
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  $('shSilent').hidden = !isIOS;
+  $('shTest').onclick = () => {
+    M.ding();
+    $('shAsk').textContent = 'Hat es geklingelt? Wenn nicht: nochmal lauter machen!';
+    setTimeout(() => { if ($('soundHint').classList.contains('active')) M.say('Hat es geklingelt? Dann kann es losgehen!'); }, 700);
+  };
+  $('shGo').onclick = () => { M.ding(); show('players'); M.say('Wer spielt heute?'); };
+  // Zurück vom Haustier: Hinweis nicht nochmal zeigen
+  if (/\/haustier\//.test(document.referrer)) show('players');
 
   // ---------- Startbildschirm ----------
   showStats();
